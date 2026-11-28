@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import styles from "../../app/page.module.css";
 import PlayAgileChess from "./PlayAgileChess";
 import FilterSelect from "../FilterSelect";
@@ -98,6 +98,7 @@ export default function HomeResourcesAccordion({ variant }) {
   const [live, setLive] = useState(null);
   const [calcFilters, setCalcFilters] = useState(EMPTY_CALC_FILTERS);
   const [chessOpen, setChessOpen] = useState(false);
+  const wrapRef = useRef(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -147,13 +148,41 @@ export default function HomeResourcesAccordion({ variant }) {
       }
       // Direct link to the chess board (used in candidate emails): /#play-agile
       if (window.location.hash === "#play-agile") {
-        setChessOpen(true);
-        setOpen(false);
+        openChess();
       }
+      // Direct link to the Private Client Portfolio: /#client-portfolio
+      if (window.location.hash === "#client-portfolio") {
+        openPortfolio();
+      }
+    }
+    // The main (ACCESS) menu opens these directly with events, so they also
+    // work when the same item is picked twice in a row (a repeated hash link
+    // does not fire hashchange).
+    function openChess() {
+      setChessOpen(true);
+      setOpen(false);
+    }
+    function openPortfolio() {
+      setChessOpen(false);
+      setOpen(true);
+      setOpenTab("portfolio");
+      // Only the copy of this panel that is actually showing (desktop or
+      // phone) scrolls itself into view.
+      window.setTimeout(() => {
+        const el = wrapRef.current;
+        if (el && el.offsetParent !== null) el.scrollIntoView({ behavior: "smooth", block: "end" });
+      }, 60);
     }
     const timer = window.setTimeout(openFromHash, 0);
     window.addEventListener("hashchange", openFromHash);
-    return () => { window.clearTimeout(timer); window.removeEventListener("hashchange", openFromHash); };
+    window.addEventListener("agile:open-chess", openChess);
+    window.addEventListener("agile:open-portfolio", openPortfolio);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("hashchange", openFromHash);
+      window.removeEventListener("agile:open-chess", openChess);
+      window.removeEventListener("agile:open-portfolio", openPortfolio);
+    };
   }, []);
 
   function toggleTab(tab) {
@@ -169,7 +198,7 @@ export default function HomeResourcesAccordion({ variant }) {
   const triggerClass = variant === "mobile" ? styles.mobileExploreResources : styles.exploreResources;
 
   return (
-    <div className={wrapClass}>
+    <div className={wrapClass} ref={wrapRef}>
       {chessOpen ? (
         <div className={styles.chessModalBackdrop} onClick={() => setChessOpen(false)}>
           <div className={styles.chessModalCard} onClick={(e) => e.stopPropagation()}>

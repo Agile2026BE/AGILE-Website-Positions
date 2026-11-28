@@ -184,6 +184,18 @@ export default function HomeAccessMenu() {
           </div>
         </div>
 
+        <div className={styles.accessRow}>
+          <Link href="/#client-portfolio" className={`${styles.accessRowHead} ${styles.accessRowLink}`} onClick={(event) => { event.preventDefault(); closeAll(); window.dispatchEvent(new Event("agile:open-portfolio")); }}>
+            Private Client Portfolio <span className={styles.accessRowArrow} aria-hidden="true">→</span>
+          </Link>
+        </div>
+
+        <div className={styles.accessRow}>
+          <Link href="/#play-agile" className={`${styles.accessRowHead} ${styles.accessRowLink}`} onClick={(event) => { event.preventDefault(); closeAll(); window.dispatchEvent(new Event("agile:open-chess")); }}>
+            Play AGILE <span className={styles.accessRowArrow} aria-hidden="true">→</span>
+          </Link>
+        </div>
+
         <div className={`${styles.accessRow} ${openRow === "contact" ? styles.accessRowExpanded : ""}`}>
           <div className={styles.accessRowHead} onClick={() => toggleRow("contact")}>
             Contact Us <span className={styles.accessRowChev}></span>
