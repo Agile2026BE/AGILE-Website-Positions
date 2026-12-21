@@ -197,6 +197,7 @@ export const jobLocations = {
   "1237": [{ city: "Pine Brook", state: "NJ", zip: "07058" }],
   "1238": [{ city: "New York", state: "NY", zip: "10001" }],
   "1239": [{ city: "Fort Lauderdale", state: "FL", zip: "33306" }],
+  "1240": [{ city: "New York", state: "NY", zip: "10036" }],
   "1229": [
     { city: "New York", state: "NY", zip: "10001" },
     { city: "Philadelphia", state: "PA", zip: "19107" },
