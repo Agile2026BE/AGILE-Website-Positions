@@ -12,7 +12,8 @@
     "check:positions": "node scripts/check-positions.mjs",
     "recommend:salary": "node scripts/recommend-salary.mjs",
     "indexnow:submit": "node scripts/submit-indexnow.mjs",
-    "check": "npm run validate:jobs && npm run lint && npm run build"
+    "check": "npm run validate:jobs && npm run lint && npm run build",
+    "google-indexing:submit": "node scripts/submit-google-indexing.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

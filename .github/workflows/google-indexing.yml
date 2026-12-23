@@ -1,0 +1,44 @@
+name: Google Indexing Submit
+
+# Tells Google (Indexing API) about new, changed and removed job postings,
+# the same way indexnow.yml tells Bing/Yahoo. See
+# scripts/submit-google-indexing.mjs. Needs the repository secret
+# GOOGLE_INDEXING_KEY (the service account's JSON key). Without it the
+# job prints a note and passes.
+#
+# Run it by hand from the Actions tab ("Run workflow") to send every live
+# posting at once (up to Google's 200-a-day quota).
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/jobs/**"
+      - "data/jobDetails/**"
+      - "data/retiredPositionIds.js"
+      - "data/jobLocations.js"
+      - "data/dormantPositionIds.js"
+      - "data/terminatedPositionIds.js"
+  workflow_dispatch: {}
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.19.0
+
+      - name: Submit position URLs to the Google Indexing API
+        env:
+          GOOGLE_INDEXING_KEY: ${{ secrets.GOOGLE_INDEXING_KEY }}
+          GOOGLE_INDEXING_BEFORE_SHA: ${{ github.event_name == 'push' && github.event.before || '' }}
+        run: node scripts/submit-google-indexing.mjs
