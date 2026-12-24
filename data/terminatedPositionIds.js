@@ -74,4 +74,10 @@ export const terminatedPositionIds = [
     reason:
       "Filled — Electrical Engineering Department Manager, NYC (Dewberry). Byron confirmed the position has been filled; take down permanently.",
   },
+  {
+    id: "1240",
+    terminatedOn: "2026-12-24",
+    reason:
+      "The NYC opening closed (confirmed by the client December 23, 2026). The client's open commissioning roles are in other cities: see 1241 and 1242.",
+  },
 ];

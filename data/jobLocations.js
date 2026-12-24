@@ -198,6 +198,10 @@ export const jobLocations = {
   "1238": [{ city: "New York", state: "NY", zip: "10001" }],
   "1239": [{ city: "Fort Lauderdale", state: "FL", zip: "33306" }],
   "1240": [{ city: "New York", state: "NY", zip: "10036" }],
+  "1241": [{ city: "Los Angeles", state: "CA", zip: "90012" }, { city: "San Francisco", state: "CA", zip: null }, { city: "Sacramento", state: "CA", zip: null }],
+  "1242": [{ city: "Charlotte", state: "NC", zip: "28203" }],
+  "1243": [{ city: "Philadelphia", state: "PA", zip: "19107" }],
+  "1244": [{ city: "Wall Township", state: "NJ", zip: "07719" }],
   "1229": [
     { city: "New York", state: "NY", zip: "10001" },
     { city: "Philadelphia", state: "PA", zip: "19107" },

@@ -62,6 +62,10 @@ import { jobs1237To1237 } from "./jobs/positions-1237-1237.js";
 import { jobs1238To1238 } from "./jobs/positions-1238-1238.js";
 import { jobs1239To1239 } from "./jobs/positions-1239-1239.js";
 import { jobs1240To1240 } from "./jobs/positions-1240-1240.js";
+import { jobs1241To1241 } from "./jobs/positions-1241-1241.js";
+import { jobs1242To1242 } from "./jobs/positions-1242-1242.js";
+import { jobs1243To1243 } from "./jobs/positions-1243-1243.js";
+import { jobs1244To1244 } from "./jobs/positions-1244-1244.js";
 
 import details1001To1010 from "./jobDetails/details-1001-1010.js";
 import details1011To1020 from "./jobDetails/details-1011-1020.js";
@@ -135,6 +139,10 @@ import details1237To1237 from "./jobDetails/details-1237-1237.js";
 import details1238To1238 from "./jobDetails/details-1238-1238.js";
 import details1239To1239 from "./jobDetails/details-1239-1239.js";
 import details1240To1240 from "./jobDetails/details-1240-1240.js";
+import details1241To1241 from "./jobDetails/details-1241-1241.js";
+import details1242To1242 from "./jobDetails/details-1242-1242.js";
+import details1243To1243 from "./jobDetails/details-1243-1243.js";
+import details1244To1244 from "./jobDetails/details-1244-1244.js";
 
 import { terminatedPositionIds } from "./terminatedPositionIds.js";
 import { dormantPositionIds } from "./dormantPositionIds.js";
@@ -210,6 +218,10 @@ export const coreJobs = [
   ...jobs1238To1238,
   ...jobs1239To1239,
   ...jobs1240To1240,
+  ...jobs1241To1241,
+  ...jobs1242To1242,
+  ...jobs1243To1243,
+  ...jobs1244To1244,
 ];
 
 const detailOverlays = [
@@ -285,6 +297,10 @@ const detailOverlays = [
   ...details1238To1238,
   ...details1239To1239,
   ...details1240To1240,
+  ...details1241To1241,
+  ...details1242To1242,
+  ...details1243To1243,
+  ...details1244To1244,
 ];
 
 const detailsById = new Map(
